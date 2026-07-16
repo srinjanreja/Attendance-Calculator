@@ -1,0 +1,14 @@
+.header
+    .left-part
+        i#mode.fa-solid.fa-graduation-cap
+        a(href="/") Attendify
+
+    .right-part
+
+        if user
+            a.header-dashboard(href="/dashboard") Dashboard
+            a.logOut(href="/") Log Out
+            a.profile(href="/me") Profile
+        else
+            a.logIn(href="/login") Log In
+            a.signUp(href="/signUp") Get Started

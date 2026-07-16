@@ -1,0 +1,39 @@
+extends base
+
+block Content
+    .main-section
+        .profile-container
+            h1.profile-page-title My Profile
+
+            .profile-card
+                .user-info
+                    h2.user-name #{user.name}
+                    p.user-email #{user.email}
+
+                form.profile-form
+                    .form-group
+                        label Full Name
+                        input#profileName(type="text", value=`${user.name}`)
+
+                    .form-group
+                        label Email Address
+                        input#profileEmail(type="email", value=`${user.email}`)
+
+                    button.save-btn#updateme Save Changes
+
+                    h3.section-title Security
+
+                    .form-group
+                        label Current Password
+                        input#currentprofilePassword(type="password", placeholder="••••••••••••••••")
+
+                    .form-group
+                        label New Password
+                        input#profilePassword(type="password", placeholder="••••••••••••••••")
+
+                    .form-group
+                        label Confirm Password
+                        input#passwordConfirm(type="password", placeholder="Confirm new password")
+
+                    button.save-btn#updatepass Save Changes
+

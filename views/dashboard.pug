@@ -1,0 +1,78 @@
+extends base 
+
+block Content
+    .main-section
+        .dashboard
+            .txt
+                h1 Dashboard
+                p Manage your attendance across all subjects
+
+            a.add-subject(href="#")
+                Add Subject
+
+        .subjects
+            each subject in subjects
+                .subject-card(
+                    data-id=subject._id
+                    data-present=subject.present
+                    data-absent=subject.absent
+                    data-total-classes=subject.totalClasses
+                    data-target=subject.target
+                    )
+                    .card-header
+                        div
+                            h2 #{subject.name}
+                            p.target Target: #{subject.target}%
+
+                        .badge #{subject.percentage}%
+
+                        .delete
+                            i.fa-solid.fa-trash-can(style="color: rgb(0, 0, 0);")
+
+                    .progress-bar
+                        #progress
+
+                    .stats
+                        div
+                            h3 #{subject.present}
+                            p PRESENT
+
+                        div
+                            h3 #{subject.absent}
+                            p ABSENT
+
+                        div
+                            h3 #{subject.totalClasses}
+                            p TOTAL
+
+                    
+                    if subject.percentage === 0 && subject.absent === 0
+                        p.safe-msg Start attending classes to track attendance
+                    else if subject.percentage < subject.target 
+                        p.safe-msg Attend #{subject.need} classes to reach target
+                    else 
+                        p.safe-msg You can safely skip #{subject.canSkip} classes
+
+                    .card-buttons
+                        button.present-btn
+                            i.fa-solid.fa-check
+                            |  Present
+
+                        button.absent-btn
+                            i.fa-solid.fa-xmark
+                            |  Absent
+
+        // Add Subject Modal
+        .add-subject-modal
+            .modal-content
+                button.close-btn(type="button") ×
+
+                h2 Add New Subject
+
+                label(for="name") Subject Name
+                input#subject-name(type="text" name="name" placeholder="e.g. Data Structures" required)
+
+                label(for="target") Target Percentage (%)
+                input#target(type="number" name="targetPercentage" value="75" min="1" max="100" required)
+
+                button.create-btn(type="submit") Create Subject

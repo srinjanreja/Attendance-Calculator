@@ -1,0 +1,32 @@
+extends base
+
+block Content
+    .main-section
+        .login-container
+            .info
+                i#mode.fa-solid.fa-graduation-cap
+                h1 Welcome Back
+                p Enter your credentials to access your dashboard
+
+            .email
+                label(for="email") Email
+                br
+                input#email(type="email", name="email", placeholder="Enter your mail here")
+
+            .password
+                .password-row
+                    label Password
+                    a(href="#") Forgot Password?
+                input#password(type="password", placeholder="••••••••")
+
+            .login-button
+                button.login-submit
+                    | Log In 
+                    i.fa-solid.fa-arrow-right-long
+
+            .signup-text
+                span Don't have an account?
+                a(href="/signUp")
+                    strong Create One for free
+
+

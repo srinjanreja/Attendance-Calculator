@@ -1,0 +1,34 @@
+extends base
+
+block Content
+    .main-section
+        .signup-container
+            .info
+                i#mode.fa-solid.fa-graduation-cap
+                h1 Welcome
+
+            .name 
+                label Name
+                br
+                input#signup-name(type="text", placeholder="Enter your name here")
+
+            .email
+                label Email
+                br
+                input#signup-email(type="text", placeholder="Enter your mail here")
+
+            .password
+                .password-row
+                    label Password
+                input#signup-password(type="password", placeholder="••••••••")
+
+            .password-confirm 
+                .password-confirm-row
+                    label Confirm Password
+                input#signup-passwordConfirm(type="password", placeholder="••••••••")
+
+            .login-button
+                button.signup-submit
+                    | Sign Up 
+                    i.fa-solid.fa-arrow-right-long
+
